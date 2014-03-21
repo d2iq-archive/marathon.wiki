@@ -25,4 +25,4 @@ Constraints can be set via the REST API or the [Marathon gem](https://rubygems.o
 
     http POST localhost:8080/v1/apps/start id=sleep cmd='sleep 60' instances=3 constraints:='[["rack_id","GROUP_BY"]]'
 
-Optionally, you can add a value to limit the number of tasks per group.
+Optionally, you can specify a minimum number of groups to try and achieve.
