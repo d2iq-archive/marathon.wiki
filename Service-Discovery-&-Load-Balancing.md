@@ -1,6 +1,6 @@
 Once our app is up and running, we need a way to send outside traffic to it. If we're running multiple apps, they also need a way to find each other. A simple way to do this is to run a TCP proxy on each host in the cluster, and transparently forward a static port on localhost to the hosts that are running the app. That way, clients simply connect to that port, and the implementation details of discovery are completely abstracted away.
 
-You can assign globally unique ports to each app on startup, and Marathon keeps track of the hosts and ports of app instances across the cluster. This information can be queried at /v1/endpoints, and Marathon ships with a simple shell script called haproxy_cfg that turns it into a config file for HAProxy, a lightweight TCP/HTTP proxy.
+You can assign globally unique ports to each app on startup, and Marathon keeps track of the hosts and ports of app instances across the cluster. This information can be queried at `<marathon host>:<port>/v2/tasks`, and Marathon ships with a simple shell script called haproxy_cfg that turns it into a config file for HAProxy, a lightweight TCP/HTTP proxy.
 To generate an HAProxy configuration from Marathon running at `localhost:8080`, use the haproxy_cfg script:
 
     ./bin/haproxy_cfg localhost:8080 > haproxy.cfg
