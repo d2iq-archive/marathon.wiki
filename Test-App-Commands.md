@@ -1,3 +1,5 @@
+### Health Checks
+
 ##### Healthy application, passes all health checks
 ```
 curl -X POST -H "Content-Type: application/json" localhost:8080/v2/apps -d '{
