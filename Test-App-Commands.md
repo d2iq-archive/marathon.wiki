@@ -2,8 +2,7 @@
 
 * Ensure the application runs
 * The command should have zero (if possible) or minimal requirements for the user. Use commonly
-  available commands like `curl` rather than something like HTTPie (even though
-  HTTPie is awesome)
+  available commands like `curl` rather than something needing installation
 * The command should download any dependencies it needs (via the `uris` attribute) and only
   do so from public resources
 
