@@ -1,13 +1,13 @@
 ## Rules for adding commands
 
-The goal is to keep these commands dead simple to use. Few dependencies and ease of use are key.
-
 * The application should actually run
 * The command should have zero (if possible) or minimal requirements for the user. That means
   use commonly available commands like `curl` rather than something like HTTPie (even though
   HTTPie is awesome)
 * The command should download any dependencies it needs (via the `uris` attribute) and only
   do so from public resources
+
+The goal is to keep these commands dead simple to use. Few dependencies and ease of use are key.
 
 ## Feature-specific test apps
 
