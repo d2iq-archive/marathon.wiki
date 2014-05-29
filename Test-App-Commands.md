@@ -9,7 +9,7 @@
 
 The goal is to keep these commands dead simple to use. Few dependencies and ease of use are key.
 
-## Feature-specific test apps
+## Feature-specific commands
 
 ### Health checks
 
