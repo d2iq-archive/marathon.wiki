@@ -1,8 +1,8 @@
-## Rules for adding commands
+## Adding new commands
 
-* The application should actually run
-* The command should have zero (if possible) or minimal requirements for the user. That means
-  use commonly available commands like `curl` rather than something like HTTPie (even though
+* Ensure the application runs
+* The command should have zero (if possible) or minimal requirements for the user. Use commonly
+  available commands like `curl` rather than something like HTTPie (even though
   HTTPie is awesome)
 * The command should download any dependencies it needs (via the `uris` attribute) and only
   do so from public resources
