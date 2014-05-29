@@ -1,5 +1,7 @@
 ### Health Checks
 
+Commands for testing the [health checks](https://github.com/mesosphere/marathon/wiki/Health-Checks) feature.
+
 ##### Healthy application, passes all health checks
 ```
 curl -X POST -H "Content-Type: application/json" localhost:8080/v2/apps -d '{
