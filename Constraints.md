@@ -7,7 +7,12 @@ Constraints can be set via the REST API or the [Marathon gem](https://rubygems.o
 
     marathon start -i sleep -C 'sleep 60' -n 3 --constraint hostname:UNIQUE
 
-    http POST localhost:8080/v1/apps/start id=sleep cmd='sleep 60' instances=3 constraints:='[["hostname","UNIQUE"]]'
+    curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
+        "id": "sleep",
+        "cmd": "sleep 60",
+        "instances": 3,
+        "constraints": [["hostname", "UNIQUE"]]
+      }'
 
 ### CLUSTER operator
 
