@@ -10,6 +10,17 @@ The goal is to keep these commands dead simple to use. Few dependencies and ease
 
 ## Feature-specific commands
 
+### Constraints
+
+##### Unique hostname
+```
+curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
+  "id": "sleep-unique",
+  "cmd": "sleep 60",
+  "instances": 3,
+  "constraints": [["hostname", "UNIQUE"]]
+}'
+```
 ### Health checks
 
 Commands for testing the [health checks](https://github.com/mesosphere/marathon/wiki/Health-Checks) feature.
