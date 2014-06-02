@@ -12,7 +12,7 @@ via the Marathon gem:
 via curl:
 
     curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
-        "id": "sleep",
+        "id": "sleep-hostname-unique",
         "cmd": "sleep 60",
         "instances": 3,
         "constraints": [["hostname", "UNIQUE"]]
@@ -22,9 +22,18 @@ via curl:
 
 `CLUSTER` allows you to run all of your app's tasks on slaves that share a certain attribute. This is useful for example if you have apps with special hardware needs, or if you want to run them on the same rack for low latency.
 
+via the Marathon gem:
+
     marathon start -i sleep -C 'sleep 60' -n 3 --constraint rack_id:CLUSTER:rack-1
 
-    http POST localhost:8080/v1/apps/start id=sleep cmd='sleep 60' instances=3 constraints:='[["rack_id","CLUSTER","rack-1"]]'
+via curl:
+
+    http -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
+        "id": "sleep-rack-constrained",
+        "cmd": "sleep 60",
+        "instances": 3,
+        "constraints": [["rack_id", "CLUSTER", "rack-1"]]
+      }'
 
 ### GROUP_BY operator
 
