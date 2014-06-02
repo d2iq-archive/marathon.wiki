@@ -37,7 +37,7 @@ via curl:
 
 ### GROUP_BY operator
 
-`GROUP_BY` can be used to distribute your tasks evenly across racks or datacenters for high availability.
+`GROUP_BY` can be used to distribute tasks evenly across racks or datacenters for high availability.
 
     marathon start -i sleep -C 'sleep 60' -n 3 --constraint rack_id:GROUP_BY
 
