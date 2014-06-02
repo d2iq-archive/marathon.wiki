@@ -12,7 +12,7 @@ via the Marathon gem:
 via curl:
 
     curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
-        "id": "sleep-hostname-unique",
+        "id": "sleep-unique",
         "cmd": "sleep 60",
         "instances": 3,
         "constraints": [["hostname", "UNIQUE"]]
@@ -28,8 +28,8 @@ via the Marathon gem:
 
 via curl:
 
-    http -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
-        "id": "sleep-rack-constrained",
+    curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
+        "id": "sleep-cluster",
         "cmd": "sleep 60",
         "instances": 3,
         "constraints": [["rack_id", "CLUSTER", "rack-1"]]
@@ -39,8 +39,17 @@ via curl:
 
 `GROUP_BY` can be used to distribute tasks evenly across racks or datacenters for high availability.
 
+via the Marathon gem:
+
     marathon start -i sleep -C 'sleep 60' -n 3 --constraint rack_id:GROUP_BY
 
-    http POST localhost:8080/v1/apps/start id=sleep cmd='sleep 60' instances=3 constraints:='[["rack_id","GROUP_BY"]]'
+via curl:
+
+    curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
+        "id": "sleep-group-by",
+        "cmd": "sleep 60",
+        "instances": 3,
+        "constraints": [["rack_id", "GROUP_BY"]]
+      }'
 
 Optionally, you can specify a minimum number of groups to try and achieve.
