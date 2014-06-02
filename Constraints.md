@@ -1,5 +1,5 @@
-Constraints give operators control over where apps should run, to optimize for fault tolerance or locality.
-Constraints can be set via the REST API or the [Marathon gem](https://rubygems.org/gems/marathon_client) when you're starting an app. Make sure you have the gem version 0.2.0 or later for constraint support. Constraints are made up of three parts: a field name, an operator, and an optional value. The field can be any Mesos slave attribute, or the slave hostname.
+Constraints control where apps run to allow optimizing for fault tolerance or locality.
+Constraints can be set via the REST API or the [Marathon gem](https://rubygems.org/gems/marathon_client) when starting an app. Make sure to use the gem version 0.2.0 or later for constraint support. Constraints are made up of three parts: a field name, an operator, and an optional value. The field can be the slave hostname or any Mesos slave attribute.
 
 ### UNIQUE operator
 
