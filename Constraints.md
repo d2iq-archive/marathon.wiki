@@ -5,7 +5,11 @@ Constraints can be set via the REST API or the [Marathon gem](https://rubygems.o
 
 `UNIQUE` tells Marathon to enforce uniqueness of the attribute across all of an app's tasks. For example the following constraint ensures that there is only one app task running on each host:
 
+With the Marathon gem:
+
     marathon start -i sleep -C 'sleep 60' -n 3 --constraint hostname:UNIQUE
+
+With curl:
 
     curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
         "id": "sleep",
