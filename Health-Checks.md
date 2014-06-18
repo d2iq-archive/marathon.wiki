@@ -9,7 +9,7 @@ A health check is considered passing if (1) its HTTP response code is between
 `timeoutSeconds` period. If a task fails more than `maxConseutiveFailures`
 health checks consecutively, that task is killed.
 
-Example health check definitions:
+##### Example usage
 
   ```json
 {
