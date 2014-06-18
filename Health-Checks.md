@@ -16,6 +16,7 @@ Health checks may be specified per application to be run against that applicatio
     "path": "/api/health",
     "portIndex": 0,
     "gracePeriodSeconds": 30,
+    "intervalSeconds": 30,
     "timeoutSeconds": 30,
     "maxConsecutiveFailures": 0
   }
@@ -28,6 +29,7 @@ Health checks may be specified per application to be run against that applicatio
     "type": "tcp",
     "portIndex": 0,
     "gracePeriodSeconds": 30,
+    "intervalSeconds": 30,
     "timeoutSeconds": 30,
     "maxConsecutiveFailures": 0
   }
