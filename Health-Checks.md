@@ -1,4 +1,5 @@
-- Health checks may be specified per applicaiton, to be run against that application's tasks.
+Health checks may be specified per application to be run against that application's tasks.
+
 - The default health check defers to Mesos' knowledge of the task state  
   `TASK_RUNNING => healthy`
 - HTTP and TCP health checks are supported.
