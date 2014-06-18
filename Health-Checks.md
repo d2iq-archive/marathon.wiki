@@ -12,9 +12,9 @@ Health checks may be specified per application to be run against that applicatio
 
   ```json
   {
-    "type": "http",
     "path": "/api/health",
     "portIndex": 0,
+    "protocol": "HTTP",
     "gracePeriodSeconds": 30,
     "intervalSeconds": 30,
     "timeoutSeconds": 30,
@@ -26,8 +26,8 @@ Health checks may be specified per application to be run against that applicatio
 
   ```json
   {
-    "type": "tcp",
     "portIndex": 0,
+    "protocol": "TCP",
     "gracePeriodSeconds": 30,
     "intervalSeconds": 30,
     "timeoutSeconds": 30,
