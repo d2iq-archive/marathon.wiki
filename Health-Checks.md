@@ -13,7 +13,7 @@ Health checks may be specified per application to be run against that applicatio
   ```json
   {
     "type": "http",
-    "uri": "/api/health",
+    "path": "/api/health",
     "portIndex": 0,
     "gracePeriodSeconds": 30,
     "timeoutSeconds": 30,
