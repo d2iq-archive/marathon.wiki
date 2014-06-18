@@ -1,17 +1,11 @@
 - Health checks may be specified per applicaiton, to be run against that application's tasks.
-
 - The default health check defers to Mesos' knowledge of the task state  
   `TASK_RUNNING => healthy`
-
-- Initially, HTTP and TCP health checks are supported.
-
+- HTTP and TCP health checks are supported.
 - Marathon in turn provides a `health` member of the task resource
   via the _REST_ API.
-
 - Health checks begin immediately after the process is up, but failures are ignored within `gracePeriodSeconds`, until a task becomes healthy for the first time.
-
 - Tasks that do not become healthy after `maxConsecutiveFailures` are killed.
-
 - A health check definition looks like this:
 
   ```json
