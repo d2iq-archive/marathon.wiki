@@ -4,8 +4,9 @@ Health checks may be specified per application to be run against that applicatio
   `TASK_RUNNING => healthy`
 - HTTP and TCP health checks are supported.
 - Marathon in turn provides a `health` member of the task resource
-  via the _REST_ API.
-- Health checks begin immediately after the process is up, but failures are ignored within `gracePeriodSeconds`, until a task becomes healthy for the first time.
+  via the [REST API](https://github.com/mesosphere/marathon/blob/master/REST.md).
+- Health checks begin immediately after the process is up, but failures are ignored
+  within `gracePeriodSeconds`, until a task becomes healthy for the first time.
 - Tasks that do not become healthy after `maxConsecutiveFailures` are killed.
 - A health check definition looks like this:
 
