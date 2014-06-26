@@ -31,8 +31,7 @@ curl -X POST -H "Content-Type: application/json" localhost:8080/v2/apps -d '{
   "cmd": "python -m SimpleHTTPServer $PORT0",
   "cpus": 0.1,
   "healthChecks": [{
-    "acceptableResponses": [200],
-    "initialDelaySeconds": 3,
+    "gracePeriodSeconds": 3,
     "intervalSeconds": 10,
     "path": "/",
     "portIndex": 0,
@@ -53,8 +52,7 @@ curl -X POST -H "Content-Type: application/json" localhost:8080/v2/apps -d '{
   "cmd": "python -m SimpleHTTPServer $PORT0",
   "cpus": 0.1,
   "healthChecks": [{
-    "acceptableResponses": [200],
-    "initialDelaySeconds": 3,
+    "gracePeriodSeconds": 3,
     "intervalSeconds": 10,
     "path": "/dead.html",
     "portIndex": 0,
@@ -75,7 +73,6 @@ curl -X POST -H "Content-Type: application/json" localhost:8080/v2/apps -d '{
   "cmd": "ruby toggleServer.rb -p $PORT0",
   "cpus": 0.1,
   "healthChecks": [{
-    "acceptableResponses": [200],
     "initialDelaySeconds": 3,
     "intervalSeconds": 10,
     "path": "/",
