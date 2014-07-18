@@ -35,6 +35,14 @@ via curl:
       "constraints": [["rack_id", "CLUSTER", "rack-1"]]
     }'
 
+You can also use this attribute to tie an application to a specific node by using the hostname property:
+
+    curl -X POST -H "Content-type: application/json" localhost:8080/v1/apps/start -d '{
+      "id": "sleep-cluster",
+      "cmd": "sleep 60",
+      "instances": 3,
+      "constraints": [["hostname", "CLUSTER", "a.specific.node.com"]]
+    }'
 ### GROUP_BY operator
 
 `GROUP_BY` can be used to distribute tasks evenly across racks or datacenters for high availability.
