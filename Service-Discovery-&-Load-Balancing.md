@@ -1,6 +1,19 @@
 Once our app is up and running, we need a way to send outside traffic to it. If we're running multiple apps, they also need a way to find each other. A simple way to do this is to run a TCP proxy on each host in the cluster, and transparently forward a static port on localhost to the hosts that are running the app. That way, clients simply connect to that port, and the implementation details of discovery are completely abstracted away.
 
-You can assign globally unique ports to each app on startup, and Marathon keeps track of the hosts and ports of app instances across the cluster. This information can be queried at `<marathon host>:<port>/v2/tasks`, and Marathon ships with a simple shell script called haproxy_cfg that turns it into a config file for HAProxy, a lightweight TCP/HTTP proxy.
+## Ports Assignment
+
+When an application is created in Marathon (either through the REST API or the front end) - you may assign it one or more ports. These ports may be any valid port number or 0, which Marathon will use to randomly assign a port number.
+
+This port is used to ensure no two applications can be run using Marathon with overlapping port assignments (i.e. that the ports are globally unique).
+
+However, this is not the port that each instance of that application is assigned when running on slave nodes within the Mesos cluster. Since multiple instances may run on the same node, each instance (or *task*) is assigned a random port. This can be accessed from the `$PORT` environment variable which is set by Marathon.
+
+Work is in progress to prefer the assigned port when accepting resource offers (#384).
+
+Port information for each running task can be queried at `<marathon host>:<port>/v2/tasks
+
+## Using HAProxy
+Marathon ships with a simple shell script called haproxy_cfg that turns the Marathon's REST API's list of running tasks into a config file for HAProxy, a lightweight TCP/HTTP proxy.
 To generate an HAProxy configuration from Marathon running at `localhost:8080`, use the haproxy_cfg script:
 
     ./bin/haproxy_cfg localhost:8080 > haproxy.cfg
