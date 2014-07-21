@@ -8,9 +8,9 @@ This port is used to ensure no two applications can be run using Marathon with o
 
 However, this is not the port that each instance of that application is assigned when running on slave nodes within the Mesos cluster. Since multiple instances may run on the same node, each instance (or *task*) is assigned a random port. This can be accessed from the `$PORT` environment variable which is set by Marathon.
 
-Work is in progress to prefer the assigned port when accepting resource offers (#384).
+Work is in progress to prefer the assigned port when accepting resource offers ( #384 ).
 
-Port information for each running task can be queried at `<marathon host>:<port>/v2/tasks
+Port information for each running task can be queried at `<marathon host>:<port>/v2/tasks`
 
 ## Using HAProxy
 Marathon ships with a simple shell script called haproxy_cfg that turns the Marathon's REST API's list of running tasks into a config file for HAProxy, a lightweight TCP/HTTP proxy.
