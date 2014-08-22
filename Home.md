@@ -1,5 +1,1 @@
-### Features
-
- * [[Constraints]]
- * [[Event Bus]]
- * [[Service Discovery & Load Balancing]]
+Documentation Home: https://mesosphere.github.io/marathon/
