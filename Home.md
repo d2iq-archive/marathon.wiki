@@ -1,1 +1,1 @@
-Documentation Home: https://mesosphere.github.io/marathon/
+**Moved**: https://mesosphere.github.io/marathon/
