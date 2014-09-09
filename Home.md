@@ -1,1 +1,1 @@
-**Moved**: https://mesosphere.github.io/marathon/
+API and production configuration docs: https://mesosphere.github.io/marathon/
