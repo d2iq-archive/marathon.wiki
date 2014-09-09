@@ -1,1 +1,0 @@
-**Moved**: https://mesosphere.github.io/marathon/docs/service-discovery-load-balancing.html
