@@ -1,5 +1,3 @@
-# Developing Marathon in Vagrant
-
 This will enable you to run a local version of Marathon, for development purposes, without having to compile and configure a local Mesos environment.
 
 1.  Clone the [playa-mesos repository](https://github.com/mesosphere/playa-mesos). Note that playa-mesos ships with a version of Mesos, Marathon, and ZooKeeper pre-configured.
