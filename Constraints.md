@@ -1,1 +1,0 @@
-**Moved**: https://mesosphere.github.io/marathon/docs/constraints.html
