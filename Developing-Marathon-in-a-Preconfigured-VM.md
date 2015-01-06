@@ -6,6 +6,8 @@ This will enable you to run a local version of Marathon, for development purpose
     sbt assembly
     ```
 
+1. Does your local Marathon have custom Javascript changes that you expect to see? If so you'll need to remove `dist/` from the `<script>` element in [index.html](https://github.com/mesosphere/marathon/blob/master/src/main/resources/assets/index.html#L15) in order to avoid the precompiled JS. **Don't** commit this change!
+
 1.  Clone the [playa-mesos repository](https://github.com/mesosphere/playa-mesos). Note that playa-mesos ships with a version of Mesos, Marathon, and ZooKeeper pre-configured.
 
 2.  Sync local folders into Vagrant image
